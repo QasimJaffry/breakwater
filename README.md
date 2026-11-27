@@ -1,12 +1,6 @@
-<h1 align="center">
-  <img src="docs/hero.svg" width="100%" alt="Breakwater: see who breaks before you ship. A PR that removes courier.phone and loyalty and changes eta breaks 100% of active installs.">
-</h1>
+# breakwater
 
-<p align="center">
-  <a href="https://github.com/QasimJaffry/breakwater/actions/workflows/ci.yml"><img src="https://github.com/QasimJaffry/breakwater/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
-  <img src="https://img.shields.io/badge/tests-55%20passing-brightgreen" alt="55 tests passing">
-</p>
+<a href="https://github.com/QasimJaffry/breakwater/actions/workflows/ci.yml"><img src="https://github.com/QasimJaffry/breakwater/actions/workflows/ci.yml/badge.svg" alt="CI status"></a> <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 
 Breakwater is a small SDK, a collector and a CI check. The SDK records which API response fields each shipped version of your mobile and web apps *actually reads*. On every pull request, the CLI joins that with your OpenAPI diff and tells you which app versions, and how many real installs, an API change will break.
 
@@ -55,9 +49,6 @@ This is real output from `npm run demo` (see [the demo](#run-the-demo)): the "cl
 
 ## How it works
 
-<p align="center">
-  <img src="docs/how-it-works.svg" width="100%" alt="Three steps: an SDK in your app records which response fields the code reads (paths only, never values); a collector counts reads and active installs per field and app version; a CI check diffs your OpenAPI spec, joins it with real reads and fails the PR that breaks users.">
-</p>
 
 1. **SDK** (`@breakwater/react-native`, `@breakwater/web`, shared `@breakwater/core`). It wraps `fetch` so `response.json()` returns a [Proxy](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Proxy) over the parsed body. Reading `order.courier.phone` records the path `courier.phone`, and array elements collapse to `items[].price`. Spread, destructuring, `JSON.stringify`, `for…of` and array methods all work and are recorded. Reads are deduplicated per route, so after warm-up a session sends nothing new.
 2. **Collector** (`@breakwater/collector`). A small Node service with SQLite (`node:sqlite`, no native deps). It validates every report strictly, stores `(route, path, platform, version)` with last-seen times, and counts active installs per version.
