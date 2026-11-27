@@ -10,6 +10,10 @@
 
 Breakwater is a small SDK, a collector and a CI check. The SDK records which API response fields each shipped version of your mobile and web apps *actually reads*. On every pull request, the CLI joins that with your OpenAPI diff and tells you which app versions, and how many real installs, an API change will break.
 
+> **A scenario.** Your backend team removes `courier.phone` from an API response. Is anyone hurt? Old app versions are still installed on real phones, and nobody knows which fields they read. Breakwater records the fields each shipped app version actually reads, so the pull request says "this breaks 1,320 installs" or "nobody reads that field, ship it".
+>
+> **Prior art.** OpenAPI diff tools and consumer contract testing already exist. The part I haven't seen elsewhere is the usage data from real installs, but I have not checked this thoroughly.
+
 ![Breakwater dashboard: 4 breaking changes reach 100% of 1,320 active installs; 7 returned fields are read by nobody](docs/dashboard-proof.png)
 
 *Demo: simulated traffic from the example "Eats" app, measured by the real SDK and collector.*
